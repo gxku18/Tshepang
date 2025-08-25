@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Umhlanga Beach Restaurant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    /* RESET + BASE */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+     background: url('pexels-magda-ehlers-pexels-11335749.jpg') no-repeat center center fixed;
+
+      background-size: cover;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+    }
+    header {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Pacifico', cursive;
+      font-size: 2.4rem;
+      letter-spacing: 3px;
+      color: #f0c987;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+    /* Logo with beach icon */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo svg {
+      width: 36px;
+      height: 36px;
+      fill: #f0c987;
+    }
+    .contact {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #f0c987;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+    }
+
+    nav { 
+      margin-top: 10px;
+      margin-bottom: 30px;
+      width: 90%;
+      max-width: 900px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: #f0c987;
+      font-weight: 700;
+      padding: 14px 18px;
+      font-size: 1.1rem;
+      border-bottom: 3px solid transparent;
+      transition: border-bottom 0.3s ease, color 0.3s ease;
+      cursor: pointer;
+    }
+    nav a:hover,
+    nav a.active {
+      border-bottom: 3px solid #f0c987;
+      color: #fff;
+    }
+    main {
+      background-color: rgba(0,0,0,0.6);
+      border-radius: 15px;
+      padding: 20px 30px;
+      max-width: 900px;
+      width: 90%;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.7);
+      margin-bottom: 40px;
+    }
+    h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      color: #f0c987;
+      text-align: center;
+    }
+
+    /* MENU */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .menu-item {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+    .menu-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #f0c987;
+    }
+    .menu-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 12px;
+    }
+    .menu-item h3 {
+      margin: 10px 0 5px 0;
+      font-size: 1.3rem;
+      color: #f9eac3;
+    }
+    .menu-item p {
+      font-size: 1rem;
+      color: #ddd;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-weight: 700;
+      color: #f0c987;
+      font-size: 1.1rem;
+    }
+    .menu-item button {
+      background-color: #f0c987;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #222;
+      transition: background-color 0.3s ease;
+    }
+    .menu-item button:hover {
+      background-color: #e6b75e;
+    }
+
+    /* ORDER FORM */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    label {
+      font-weight: 600;
+      color: #f0c987;
+    }
+    input, select, textarea {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+    }
+    input[type="submit"] {
+      background-color: #f0c987;
+      font-weight: 700;
+      color: #222;
+      padding: 12px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    input[type="submit"]:hover {
+      background-color: #e6b75e;
+    }
+    #order-summary {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 600;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    /* ABOUT US */
+    #about-section {
+      text-align: center;
+      color: #f0c987;
+    }
+    #about-section p {
+      max-width: 700px;
+      margin: 0 auto 20px;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+    #about-images {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    #about-images img {
+      border-radius: 15px;
+      height: 140px;
+      width: auto;
+      box-shadow: 0 0 10px rgba(240, 201, 135, 0.8);
+      object-fit: cover;
+      flex: 1 1 150px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+      header {
+        font-size: 1.8rem;
+        flex-direction: column;
+        gap: 10px;
+      }
+      #about-images {
+        flex-direction: column;
+      }
+      #about-images img {
+        max-width: 100%;
+        height: auto;
+      }
+    }/* Smooth zoom animation on menu images */
+@keyframes zoomInOut {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.menu-item img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  animation: zoomInOut 6s ease-in-out infinite;
+  transition: box-shadow 0.3s ease;
+}
+
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <!-- Simple beach umbrella icon SVG -->
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" stroke="#f0c987" stroke-width="2" fill="none" />
+      <path d="M10 32 L54 32" stroke="#f0c987" stroke-width="2" />
+      <path d="M32 2 L32 62" stroke="#f0c987" stroke-width="2" />
+      <path d="M32 32 L48 10" stroke="#f0c987" stroke-width="2" />
+      <path d="M32 32 L16 10" stroke="#f0c987" stroke-width="2" />
+    </svg>
+    <span>Umhlanga Beach Restaurant</span>
+  </div>
+  <div class="contact">Order Delivery: <strong>+27 72 555 1234</strong></div>
+</header>
+
+<nav>
+  <a href="#" onclick="showSection('menu')">Menu</a>
+  <a href="#" onclick="showSection('kids')">Kids Meal</a>
+  <a href="#" onclick="showSection('order')">Order Now</a>
+  <a href="#" onclick="showSection('reservations')">Reservations</a>
+  <a href="#" onclick="showSection('about')">About Us</a>
+  <a href="#" onclick="showSection('contact')">Contact</a>
+</nav>
+
+<main>
+  <!-- MENU SECTION -->
+  <section id="menu-section">
+    <h2>Our Menu</h2>
+    <div class="menu">
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/featured/?grilledfish" alt="Grilled Fish" />
+        <h3>Grilled Fish</h3>
+        <p>Freshly caught fish grilled with herbs and lemon.</p>
+        <p class="price">R120</p>
+        <button onclick="addToOrder('Grilled Fish', 120)">Add to Order</button>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/featured/?burger" alt="Beach Burger" />
+        <h3>Beach Burger</h3>
+        <p>Juicy beef burger with fresh veggies and sauce.</p>
+        <p class="price">R85</p>
+        <button onclick="addToOrder('Beach Burger', 85)">Add to Order</button>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/featured/?prawn" alt="Prawn Salad" />
+        <h3>Prawn Salad</h3>
+        <p>Prawns on greens with a tangy dressing.</p>
+        <p class="price">R95</p>
+        <button onclick="addToOrder('Prawn Salad', 95)">Add to Order</button>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/featured/?wrap" alt="Veggie Wrap" />
+        <h3>Veggie Wrap</h3>
+        <p>Grilled veggies in a soft tortilla with hummus.</p>
+        <p class="price">R70</p>
+        <button onclick="addToOrder('Veggie Wrap', 70)">Add to Order</button>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/featured/?seafoodpasta" alt="Seafood Pasta" />
+        <h3>Seafood Pasta</h3>
+        <p>Pasta with fresh seafood in creamy garlic sauce.</p>
+        <p class="price">R130</p>
+        <button onclick="addToOrder('Seafood Pasta', 130)">Add to Order</button>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/featured/?smoothie" alt="Tropical Smoothie" />
+        <h3>Tropical Smoothie</h3>
+        <p>Refreshing tropical fruit blend.</p>
+        <p class="price">R45</p>
+        <button onclick="addToOrder('Tropical Smoothie', 45)">Add to Order</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIDS MEAL SECTION -->
+  <section id="kids-section" style="display:none;">
+    <h2>Kids Meal</h2>
+    <div class="menu">
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/featured/?kidsmeal,fries" alt="Chicken Nuggets" />
+        <h3>Chicken Nuggets</h3>
+        <p>Crispy chicken nuggets served with fries.</p>
+        <p class="price">R50</p>
+        <button onclick="addToOrder('Chicken Nuggets', 50)">Add to Order</button>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/featured/?kidsburger" alt="Mini Burger" />
+        <h3>Mini Burger</h3>
+        <p>Small juicy beef burger perfect for kids.</p>
+        <p class="price">R45</p>
+        <button onclick="addToOrder('Mini Burger', 45)">Add to Order</button>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/featured/?fruitcup" alt="Fruit Cup" />
+        <h3>Fruit Cup</h3>
+        <p>Fresh seasonal fruit cup for a healthy snack.</p>
+        <p class="price">R30</p>
+        <button onclick="addToOrder('Fruit Cup', 30)">Add to Order</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM SECTION -->
+  <section id="order-section" style="display:none;">
+    <h2>Place Your Order</h2>
+    <form id="order-form" onsubmit="return submitOrder(event)">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" name="name" required placeholder="Your full name" />
+
+      <label for="phone">Phone Number *</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        required
+        placeholder="+27 72 555 1234"
+        pattern="^\+27\s?\d{2}\s?\d{3}\s?\d{4}$"
+        title="Format: +27 72 555 1234"
+      />
+
+      <label for="address">Delivery Address *</label>
+      <textarea
+        id="address"
+        name="address"
+        rows="3"
+        required
+        placeholder="Enter your delivery address within 3km of the restaurant"
+      ></textarea>
+
+      <label>Order Summary</label>
+      <div id="order-summary">Your cart is empty.</div>
+
+      <input type="submit" value="Submit Order" />
+    </form>
+  </section>
+
+  <!-- RESERVATIONS SECTION -->
+  <section id="reservations-section" style="display:none;">
+    <h2>Make a Reservation</h2>
+    <form id="reservation-form" onsubmit="return submitReservation(event)">
+      <label for="res-name">Full Name *</label>
+      <input type="text" id="res-name" name="res-name" required placeholder="Your full name" />
+
+      <label for="res-phone">Phone Number *</label>
+      <input
+        type="tel"
+        id="res-phone"
+        name="res-phone"
+        required
+        placeholder="+27 72 555 1234"
+        pattern="^\+27\s?\d{2}\s?\d{3}\s?\d{4}$"
+        title="Format: +27 72 555 1234"
+      />
+
+      <label for="res-date">Date *</label>
+      <input type="date" id="res-date" name="res-date" required min="" />
+
+      <label for="res-time">Time *</label>
+      <input type="time" id="res-time" name="res-time" required />
+
+      <label for="res-guests">Number of Guests *</label>
+      <select id="res-guests" name="res-guests" required>
+        <option value="">Select...</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5+</option>
+      </select>
+
+      <input type="submit" value="Reserve Table" />
+    </form>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about-section" style="display:none;">
+    <h2>About Us</h2>
+    <p>
+      Welcome to Umhlanga Beach Restaurant, where we serve fresh, delicious meals in a relaxed beachfront setting. Our passion is to bring the best of coastal cuisine
+      right to your table or doorstep. We pride ourselves on locally sourced ingredients and a friendly atmosphere perfect for families, friends, and couples.
+    </p>
+    <p>
+      Whether dining with us or ordering delivery, you’ll experience the vibrant flavors of Umhlanga's freshest seafood, handcrafted dishes, and refreshing beverages.
+    </p>
+    <div id="about-images">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=60" alt="People dining 1" />
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=60" alt="People dining 2" />
+      <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=400&q=60" alt="People dining 3" />
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact-section" style="display:none; text-align:center;">
+    <h2>Contact Us</h2>
+    <p>Umhlanga Beach Restaurant</p>
+    <p>Phone: +27 72 555 1234</p>
+    <p>Email: info@umhlangabeachrestaurant.co.za</p>
+    <p>Address: 123 Beachfront Rd, Umhlanga, Durban</p>
+    <p>We deliver food within 3km radius of the restaurant.</p>
+  </section>
+</main>
+
+<footer>
+  We deliver to residents within 3km of the beach. Enjoy fresh food at your doorstep!
+</footer>
+
+<script>
+  // Initialize order cart object
+  let order = {};
+
+  // Show appropriate section and update nav active state
+  function showSection(section) {
+    // Remove active class from all nav links
+    document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+    // Add active class to clicked nav link
+    event.target.classList.add('active');
+
+    // Hide all sections
+    document.querySelectorAll('main > section').forEach(sectionElem => {
+      sectionElem.style.display = 'none';
+    });
+
+    // Show the selected section
+    document.getElementById(`${section}-section`).style.display = 'block';
+  }
+
+  // Add menu item to order cart
+  function addToOrder(name, price) {
+    if (order[name]) {
+      order[name].quantity++;
+    } else {
+      order[name] = { price: price, quantity: 1 };
+    }
+    updateOrderSummary();
+    showSection('order');
+  }
+
+  // Update the order summary display
+  function updateOrderSummary() {
+    const summary = document.getElementById('order-summary');
+    if (Object.keys(order).length === 0) {
+      summary.innerHTML = 'Your cart is empty.';
+      return;
+    }
+    let html = '<ul style="list-style:none; padding-left:0;">';
+    let total = 0;
+    for (let item in order) {
+      const qty = order[item].quantity;
+      const cost = order[item].price * qty;
+      total += cost;
+      html += `<li>${item} x ${qty} = R${cost}</li>`;
+    }
+    html += `</ul><strong>Total: R${total}</strong>`;
+    summary.innerHTML = html;
+  }
+
+  // Submit order form
+  function submitOrder(e) {
+    e.preventDefault();
+    if (Object.keys(order).length === 0) {
+      alert("Your cart is empty. Please add items to your order.");
+      return false;
+    }
+    alert("Thank you for your order! We will contact you shortly.");
+    order = {};
+    document.getElementById('order-form').reset();
+    updateOrderSummary();
+    showSection('menu');
+    return false;
+  }
+
+  // Submit reservation form
+  function submitReservation(e) {
+    e.preventDefault();
+
+    const dateInput = document.getElementById('res-date');
+    const now = new Date();
+    const selectedDate = new Date(dateInput.value + 'T00:00:00');
+
+    if (selectedDate < now.setHours(0,0,0,0)) {
+      alert('Please select a valid reservation date in the future.');
+      return false;
+    }
+
+    alert("Thank you for your reservation! We look forward to welcoming you.");
+    document.getElementById('reservation-form').reset();
+    showSection('menu');
+    return false;
+  }
+
+  // Set min date for reservation date input to today
+  window.onload = () => {
+    const dateInput = document.getElementById('res-date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    // Show menu by default
+    showSection('menu');
+  };
+</script>
+
+</body>
+</html>
